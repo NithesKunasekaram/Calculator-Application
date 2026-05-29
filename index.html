@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator </title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+</head>
+
+<body>
+
+    <div class="flex bg-gray-900 items-center justify-center h-screen">
+        <div class="w-full h-92 m-2 border border-white rounded-3xl bg-black flex md:mx-500">
+
+            <div class="">
+
+                <!-- Display -->
+                <div class="">
+                    <input id="display" type="text" placeholder="0" class="rounded-3xl py-4 px-4 w-76 border border-gray-400 text-end text-3xl text-white">
+                </div>
+
+                <!-- ButtonSet -->
+                <div class="grid grid-cols-4 m-4 text-center gap-2">
+
+                    <div class="border border-black pb-1 rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="allClear()" id="allClearBtn" class="border border-black p-2 rounded-xl">AC</div>
+                    </div>
+
+                    <div class="border border-black rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="deleteLast()" id="deleteBtn" class="border border-black p-2 rounded-xl">DEL</div>
+                    </div>
+
+                    <div class="border border-black rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('%')" id="percentageBtn" class="border border-black p-2 rounded-xl">%</div>
+                    </div>
+
+                    <div class="border border-black rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('+')" id="plusBtn" class="border border-black p-2 rounded-xl font-bold ">+</div>
+                    </div>
+
+                    <div class="border border-black pb-1 rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('7')" id="sevenBtn" class="border border-yellow-600 p-2 rounded-xl bg-black text-white">7</div>
+                    </div>
+
+                    <div class="border border-black rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('8')" id="eightBtn" class="border border-yellow-600 p-2 rounded-xl bg-black text-white">8</div>
+                    </div>
+
+                    <div class="border border-black rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('9')" id="nineBtn" class="border border-yellow-600 p-2 rounded-xl bg-black text-white">9</div>
+                    </div>
+
+                    <div class="border border-black rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('-')" id="minusBtn" class="border border-black p-2 rounded-xl font-bold">-</div>
+                    </div>
+
+                    <div class="border border-black pb-1 rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('4')" id="fourBtn" class="border border-yellow-600 p-2 rounded-xl bg-black text-white">4</div>
+                    </div>
+
+                    <div class="border border-black rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('5')" id="fiveBtn" class="border border-yellow-600 p-2 rounded-xl bg-black text-white">5</div>
+                    </div>
+
+                    <div class="border border-black rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('6')" id="sixBtn" class="border border-yellow-600 p-2 rounded-xl bg-black text-white">6</div>
+                    </div>
+
+                    <div class="border border-black rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('*')" id="multipleBtn" class="border border-black p-2 rounded-xl">
+                            <i class="fa-solid fa-xmark"></i>
+                        </div>
+                    </div>
+
+                    <div class="border border-black pb-1 rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('3')" id="threeBtn" class="border border-yellow-600 p-2 rounded-xl bg-black text-white">3</div>
+                    </div>
+
+                    <div class="border border-black rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('2')" id="twoBtn" class="border border-yellow-600 p-2 rounded-xl bg-black text-white">2</div>
+                    </div>
+
+                    <div class="border border-black rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('1')" id="oneBtn" class="border border-yellow-600 p-2 rounded-xl bg-black text-white">1</div>
+                    </div>
+
+                    <div class="border border-black rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('/')" id="divideBtn" class="border border-black p-2 rounded-xl">
+                             <i class="fa-solid fa-divide"></i>
+                        </div>
+                    </div>
+
+
+                    <div class="border border-black pb-1 rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('0')" id="zeroBtn" class="border border-yellow-600 p-2 rounded-xl bg-black text-white">0</div>
+                    </div>
+
+                    <div class="border border-black rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="appendValue('.')" id="dotBtn" class="border border-yellow-600 p-2 rounded-xl bg-black text-white">.</div>
+                    </div>
+
+
+                    <div class=" col-span-2 border border-black rounded-xl bg-yellow-600 transition hover:scale-109">
+                        <div onclick="calculate()" class="border border-black p-2 rounded-xl font-bold">=</div>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+
+<script>
+
+        const display = document.getElementById("display");
+
+        function appendValue(value) {
+            display.value += value;
+        }
+
+        function allClear() {
+            display.value = "";
+        }
+
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        function calculate() {
+            try {
+                display.value = eval(display.value);
+            }
+            catch (error) {
+                display.value = "Error";
+            }
+        }
+
+    </script>
+
+</html>
